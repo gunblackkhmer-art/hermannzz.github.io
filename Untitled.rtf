@@ -1,0 +1,106 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+<meta charset="UTF-8">\
+<title>Herman - Your Voice Assistant</title>\
+<style>\
+    body \{ \
+        font-family: Arial, sans-serif; \
+        text-align: center; \
+        padding: 30px; \
+        background: #0e0e0e; \
+        color: white;\
+    \}\
+    h1 \{ color: #00ffcc; \}\
+    button \{ \
+        font-size: 18px; \
+        padding: 10px 20px; \
+        margin-top: 20px; \
+        cursor: pointer; \
+        background: #00ffcc; \
+        border: none; \
+        border-radius: 5px;\
+    \}\
+    #output \{ \
+        margin-top: 30px; \
+        font-size: 20px; \
+        background: #1a1a1a; \
+        padding: 15px; \
+        border-radius: 8px; \
+        min-height: 50px;\
+    \}\
+</style>\
+</head>\
+<body>\
+<h1>\uc0\u55356 \u57241 \u65039  Talk to Herman</h1>\
+<p>Click the button and start talking. Herman will reply and can do simple tasks.</p>\
+<button id="talkBtn">\uc0\u55356 \u57252  Click & Speak</button>\
+<div id="output">Herman is listening...</div>\
+\
+<script>\
+const output = document.getElementById('output');\
+const talkBtn = document.getElementById('talkBtn');\
+\
+// Speech recognition setup\
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;\
+const recognition = new SpeechRecognition();\
+recognition.lang = 'en-US';\
+recognition.interimResults = false;\
+\
+// Speech synthesis (Herman's voice)\
+function speak(text) \{\
+    const utter = new SpeechSynthesisUtterance(text);\
+    utter.rate = 1;\
+    utter.pitch = 1;\
+    utter.volume = 1;\
+    speechSynthesis.speak(utter);\
+\}\
+\
+recognition.onresult = (event) => \{\
+    const transcript = event.results[0][0].transcript;\
+    output.textContent = `You said: $\{transcript\}`;\
+    handleCommand(transcript.toLowerCase());\
+\};\
+\
+recognition.onerror = (event) => \{\
+    output.textContent = `Error: $\{event.error\}`;\
+\};\
+\
+talkBtn.onclick = () => \{\
+    recognition.start();\
+    output.textContent = "Listening...";\
+\};\
+\
+// Command handling\
+function handleCommand(command) \{\
+    if (command.includes('hello')) \{\
+        speak("Hello, I'm Herman. How can I help you?");\
+    \} \
+    else if (command.includes('time')) \{\
+        const time = new Date().toLocaleTimeString();\
+        speak(`The time is $\{time\}`);\
+    \}\
+    else if (command.includes('open google')) \{\
+        speak("Opening Google");\
+        window.open("https://www.google.com", "_blank");\
+    \}\
+    else if (command.includes('search for')) \{\
+        const query = command.replace('search for', '').trim();\
+        speak(`Searching Google for $\{query\}`);\
+        window.open(`https://www.google.com/search?q=$\{encodeURIComponent(query)\}`, "_blank");\
+    \}\
+    else \{\
+        speak("Sorry, I didn't get that.");\
+    \}\
+\}\
+</script>\
+</body>\
+</html>\
+}
